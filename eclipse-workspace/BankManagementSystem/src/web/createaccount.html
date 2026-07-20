@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create Account</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h2>Create New Account</h2>
+  <p>Please enter the following details to open an account:</p>
+
+  <p>Please enter the account holder name:</p>
+  <input type="text" id="nameInput">
+  <button onclick="showDob()">Enter</button>
+
+  <div id="dobSection" style="display:none;">
+    <p>Please enter your birthday (dd-mm-yyyy):</p>
+    <input type="text" id="dobInput">
+    <button onclick="showSummary()">Enter</button>
+  </div>
+
+  <div id="summarySection" style="display:none;">
+    <p>NAME: <span id="summaryName"></span></p>
+    <p>DOB: <span id="summaryDob"></span></p>
+    <p>Do you want to create an account? Please confirm (Y or N):</p>
+    <button onclick="confirmCreate()">Y</button>
+    <button onclick="cancelCreate()">N</button>
+  </div>
+
+  <div id="resultSection"></div>
+
+<script>
+  function showDob() {
+    document.getElementById("dobSection").style.display = "block";
+  }
+
+  function showSummary() {
+    var name = document.getElementById("nameInput").value;
+    var dob = document.getElementById("dobInput").value;
+
+    document.getElementById("summaryName").innerText = name;
+    document.getElementById("summaryDob").innerText = dob;
+    document.getElementById("summarySection").style.display = "block";
+  }
+
+  function confirmCreate() {
+   
+    document.getElementById("resultSection").innerText =
+      "Account creation will be saved once we connect this page to Java (next task).";
+  }
+
+  function cancelCreate() {
+    document.getElementById("resultSection").innerText = "Account creation cancelled.";
+  }
+</script>
+
+</body>
+</html>

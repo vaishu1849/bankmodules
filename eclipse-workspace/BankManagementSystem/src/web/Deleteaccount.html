@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Delete Account</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h2>Delete Account</h2>
+
+  <p>Please enter the account to delete:</p>
+  <input type="text" id="accountInput">
+  <button onclick="showConfirm()">Enter</button>
+
+  <div id="confirmSection" style="display:none;">
+    <p>Do you want to delete this account? Please confirm (Y or N):</p>
+    <button onclick="confirmDelete()">Y</button>
+    <button onclick="cancelDelete()">N</button>
+  </div>
+
+  <div id="resultSection"></div>
+
+<script>
+  function showConfirm() {
+    document.getElementById("confirmSection").style.display = "block";
+  }
+
+  function confirmDelete() {
+   
+    var accountNumber = document.getElementById("accountInput").value;
+    document.getElementById("resultSection").innerText =
+      "Account " + accountNumber + " will be deleted once we connect this page to Java.";
+  }
+
+  function cancelDelete() {
+    document.getElementById("resultSection").innerText = "Account deletion cancelled.";
+  }
+</script>
+
+</body>
+</html>

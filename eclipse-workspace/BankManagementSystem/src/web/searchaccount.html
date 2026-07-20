@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Search Account</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h2>Search Account</h2>
+
+  <p>Please enter the account:</p>
+  <input type="text" id="accountInput">
+  <button onclick="searchAccount()">Enter</button>
+
+  <div id="resultSection"></div>
+
+<script>
+  function searchAccount() {
+    var accountNumber = document.getElementById("accountInput").value;
+
+    fetch("/search?account=" + encodeURIComponent(accountNumber))
+      .then(function(response) { return response.text(); })
+      .then(function(text) {
+        document.getElementById("resultSection").innerText = text;
+      });
+  }
+</script>
+
+</body>
+</html>
